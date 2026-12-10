@@ -1,0 +1,73 @@
+/* Look of the online experiment. Sizes come from js/config.js (in vh = % of
+   the window height). */
+:root {
+  --bg: rgb(90, 90, 90);
+  --image-size: 42vh;
+  --frame-width: 5.225vh;
+  --disc-radius: 4.2vh;
+  --digit-height: 6vh;
+}
+
+html, body {
+  background-color: var(--bg);
+  color: #fff;
+  margin: 0;
+  height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#jspsych-target { height: 100%; }
+.jspsych-display-element { background-color: var(--bg); color: #fff; }
+.jspsych-content { max-width: 1000px; }
+
+/* --- text screens ----------------------------------------------------------- */
+.fate-text { font-size: 19px; line-height: 1.5; max-width: 900px; margin: 0 auto; text-align: center; }
+.fate-text h2, .fate-text h3 { margin-top: 0; }
+.fate-text p { margin: 0.8em 0; }
+.fate-todo { background: #fff3b0; color: #000; padding: 8px; text-align: left; }
+.fate-continue { margin-top: 1.5em; }
+.fate-mapping { margin: 1em auto; font-size: 24px; border-collapse: collapse; }
+.fate-mapping td { padding: 2px 10px; }
+.fate-form { font-size: 18px; text-align: left; display: inline-block; }
+.fate-form input, .fate-form select, .fate-form textarea { font-size: 17px; }
+.fate-button, .jspsych-btn {
+  display: inline-block; padding: 8px 16px; font-size: 17px; border-radius: 4px;
+  background: #fff; color: #000; text-decoration: none; border: 1px solid #ccc; cursor: pointer;
+}
+#jspsych-progressbar-container { background: var(--bg); color: #fff; }
+
+/* --- the display ------------------------------------------------------------ */
+.fate-stage {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: none;
+}
+.fate-fixation {
+  position: absolute; color: #fff; font-size: 5vh; line-height: 1;
+}
+.fate-frame {
+  position: relative;
+  padding: var(--frame-width);
+  line-height: 0;
+}
+.fate-photo {
+  width: var(--image-size); height: var(--image-size);
+  display: block;
+  user-select: none; -webkit-user-drag: none;
+}
+.fate-disc {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(2 * var(--disc-radius)); height: calc(2 * var(--disc-radius));
+  margin-left: calc(-1 * var(--disc-radius)); margin-top: calc(-1 * var(--disc-radius));
+  box-sizing: border-box;
+  border-radius: 50%; background: #fff; border: 2px solid #000;
+  display: flex; align-items: center; justify-content: center;
+}
+.fate-digit {
+  color: #000; font-weight: bold;
+  font-size: var(--digit-height); line-height: 1;
+}
+.fate-feedback {
+  position: absolute; color: #fff; font-size: 5vh; line-height: 1.2;
+}
+.fate-left { text-align: left; }
