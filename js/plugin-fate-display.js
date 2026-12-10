@@ -93,7 +93,9 @@ var jsPsychFateDisplay = (function (jspsych) {
           disp.style.visibility = 'hidden';
           const correct = key === d.correct_key;
           if (!correct) {
-            fb.textContent = key === null ? trial.text_too_slow : trial.text_wrong;
+            // {digit} and {key} in the texts are replaced by the digit and its correct key
+            const txt = key === null ? trial.text_too_slow : trial.text_wrong;
+            fb.innerHTML = txt.replace('{digit}', d.digit).replace('{key}', String(d.correct_key).toUpperCase());
             setTimeout(end, feedbackMs);
           } else {
             end();

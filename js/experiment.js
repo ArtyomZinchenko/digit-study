@@ -198,6 +198,7 @@ URL parameter: id=<SONA survey code>.
     keys: F.KEYS,
     deadline_ms: C.RESPONSE_DEADLINE,
     feedback_ms: C.FEEDBACK_DURATION,
+    text_wrong: 'Falsch!<br>{digit} = Taste {key}',
     auto: AUTO ? { p_correct: 0.92, rt_min: 380, rt_max: 950 } : null,
     speed: SPEED,
     on_finish: (data) => state.runner.record(data),
@@ -237,6 +238,9 @@ URL parameter: id=<SONA survey code>.
     ${MAPPING_HTML}
     <p>Der Gegenstand und die Farbe des Rahmens sind für die Aufgabe unwichtig.<br>
     Bitte antworten Sie <b>so schnell und so genau wie möglich</b>.</p>
+    <p>Bitte arbeiten Sie während des gesamten Experiments <b>konzentriert und so genau wie möglich</b>.
+    Ihre Daten sind für uns nur verwertbar, wenn Sie die Aufgabe ernsthaft bearbeiten.
+    Wir prüfen Genauigkeit und Reaktionszeiten jedes Datensatzes.</p>
     <p>Finger: Ringfinger auf <b>A</b>, Mittelfinger auf <b>S</b>, Zeigefinger auf <b>D</b>.</p>
     <p>Bitte bleiben Sie während des gesamten Experiments im Vollbildmodus und wechseln Sie nicht
     in andere Fenster. Pausen sind nur in den vorgesehenen Pausen zwischen den Blöcken möglich.</p>
@@ -355,6 +359,7 @@ URL parameter: id=<SONA survey code>.
 
   timeline.push(message(`<div class="fate-text"><p>Jetzt beginnt das eigentliche Experiment.<br>
     Es gibt ${N_BLOCKS} Blöcke (je etwa 10 Minuten) mit kurzen Pausen dazwischen.</p>
+    <p>Bitte bleiben Sie bis zum Ende <b>konzentriert</b> und antworten Sie so schnell und so genau wie möglich.</p>
     ${MAPPING_HTML}<p>Drücken Sie die <b>LEERTASTE</b>, um zu beginnen.</p></div>`));
 
   for (let b = 1; b <= N_BLOCKS; b++) {
@@ -367,6 +372,8 @@ URL parameter: id=<SONA survey code>.
         const [acc, rt] = state.runner.accuracyAndRt();
         return `<div class="fate-text"><p>Pause – Block ${b} von ${N_BLOCKS} geschafft.</p>
           <p>Richtig: ${acc.toFixed(0)} %&nbsp;&nbsp;&nbsp;&nbsp; Mittlere Reaktionszeit: ${rt.toFixed(0)} ms</p>
+          ${acc < C.BREAK_ACCURACY_WARNING ? `<p class="fate-warning">In diesem Block waren Sie weniger genau.
+            Bitte achten Sie wieder genau auf die Ziffer.</p>` : ''}
           ${MAPPING_HTML}
           <p>Drücken Sie die <b>LEERTASTE</b>, wenn Sie bereit sind weiterzumachen.</p></div>`;
       }, { data: { trial_type_detail: 'break', block: b } }));

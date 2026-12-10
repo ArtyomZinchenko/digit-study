@@ -26,6 +26,7 @@ html, body {
 .fate-text p { margin: 0.8em 0; }
 .fate-todo { background: #fff3b0; color: #000; padding: 8px; text-align: left; }
 .fate-continue { margin-top: 1.5em; }
+.fate-warning { color: #ffb3b3; font-weight: bold; }
 .fate-mapping { margin: 1em auto; font-size: 24px; border-collapse: collapse; }
 .fate-mapping td { padding: 2px 10px; }
 .fate-form { font-size: 18px; text-align: left; display: inline-block; }

@@ -10,6 +10,7 @@ window.FATE_CONFIG = {
   MAX_ATTEMPTS: 3,
   MAX_PRACTICE_ROUNDS: 2,
   PRACTICE_MIN_ACCURACY: 80,        // percent
+  BREAK_ACCURACY_WARNING: 85,       // percent; below this the break screen asks for more care
 
   // --- Timing (ms) ---------------------------------------------------------
   RESPONSE_DEADLINE: 2000,
